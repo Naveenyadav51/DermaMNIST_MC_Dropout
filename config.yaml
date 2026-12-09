@@ -1,0 +1,31 @@
+# Confirm the selected partition variant with the tutor before running.
+dataset:
+  variant: corrected  # corrected = DermaMNIST-C; official = original DermaMNIST
+  directory: data
+  image_size: 28
+  sources:
+    corrected:
+      filename: dermamnist_corrected_28.npz
+      url: https://zenodo.org/records/11101338/files/dermamnist_corrected_28.npz?download=1
+    official:
+      filename: dermamnist.npz
+      url: https://zenodo.org/records/10519652/files/dermamnist.npz?download=1
+      md5: 0744692d530f8e62ec473284d019b0c7
+training:
+  seeds: [42, 123, 2026]
+  tuning_seed: 42
+  learning_rates: [0.0001, 0.001, 0.01]
+  dropout_rates: [0.2, 0.3, 0.5]
+  tuning_dropout: 0.3
+  batch_size: 64
+  epochs: 20
+  patience: 5
+  weight_decay: 0.0
+  loss: weighted_cross_entropy  # inverse square-root class frequency, training only
+  num_workers: 0
+  cpu_threads: 4
+  device: auto
+inference:
+  mc_passes: 30
+  calibration_bins: 10
+  target_coverage: 0.8

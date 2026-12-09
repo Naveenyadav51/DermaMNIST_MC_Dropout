@@ -1,0 +1,22 @@
+split,label,class,count
+train,0,Actinic keratoses / intraepithelial carcinoma,273
+train,1,Basal cell carcinoma,448
+train,2,Benign keratosis-like lesions,944
+train,3,Dermatofibroma,102
+train,4,Melanoma,1021
+train,5,Melanocytic nevi,5309
+train,6,Vascular lesions,118
+val,0,Actinic keratoses / intraepithelial carcinoma,19
+val,1,Basal cell carcinoma,22
+val,2,Benign keratosis-like lesions,50
+val,3,Dermatofibroma,5
+val,4,Melanoma,22
+val,5,Melanocytic nevi,448
+val,6,Vascular lesions,7
+test,0,Actinic keratoses / intraepithelial carcinoma,35
+test,1,Basal cell carcinoma,44
+test,2,Benign keratosis-like lesions,105
+test,3,Dermatofibroma,8
+test,4,Melanoma,70
+test,5,Melanocytic nevi,948
+test,6,Vascular lesions,17

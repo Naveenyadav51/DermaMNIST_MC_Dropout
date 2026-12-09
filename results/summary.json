@@ -1,0 +1,398 @@
+{
+  "status": "complete",
+  "dataset": {
+    "variant": "corrected",
+    "filename": "dermamnist_corrected_28.npz",
+    "sha256": "c3d9cbd9008a0dcb76943d5cf38681bdc5166effc79f9e215657b859b9226aa8",
+    "source": "https://zenodo.org/records/11101338/files/dermamnist_corrected_28.npz?download=1",
+    "sizes": {
+      "train": 8215,
+      "val": 573,
+      "test": 1227
+    }
+  },
+  "exact_hash_overlap": {
+    "train-val": 0,
+    "train-test": 0,
+    "val-test": 0
+  },
+  "class_counts": [
+    {
+      "split": "train",
+      "label": 0,
+      "class": "Actinic keratoses / intraepithelial carcinoma",
+      "count": 273
+    },
+    {
+      "split": "train",
+      "label": 1,
+      "class": "Basal cell carcinoma",
+      "count": 448
+    },
+    {
+      "split": "train",
+      "label": 2,
+      "class": "Benign keratosis-like lesions",
+      "count": 944
+    },
+    {
+      "split": "train",
+      "label": 3,
+      "class": "Dermatofibroma",
+      "count": 102
+    },
+    {
+      "split": "train",
+      "label": 4,
+      "class": "Melanoma",
+      "count": 1021
+    },
+    {
+      "split": "train",
+      "label": 5,
+      "class": "Melanocytic nevi",
+      "count": 5309
+    },
+    {
+      "split": "train",
+      "label": 6,
+      "class": "Vascular lesions",
+      "count": 118
+    },
+    {
+      "split": "val",
+      "label": 0,
+      "class": "Actinic keratoses / intraepithelial carcinoma",
+      "count": 19
+    },
+    {
+      "split": "val",
+      "label": 1,
+      "class": "Basal cell carcinoma",
+      "count": 22
+    },
+    {
+      "split": "val",
+      "label": 2,
+      "class": "Benign keratosis-like lesions",
+      "count": 50
+    },
+    {
+      "split": "val",
+      "label": 3,
+      "class": "Dermatofibroma",
+      "count": 5
+    },
+    {
+      "split": "val",
+      "label": 4,
+      "class": "Melanoma",
+      "count": 22
+    },
+    {
+      "split": "val",
+      "label": 5,
+      "class": "Melanocytic nevi",
+      "count": 448
+    },
+    {
+      "split": "val",
+      "label": 6,
+      "class": "Vascular lesions",
+      "count": 7
+    },
+    {
+      "split": "test",
+      "label": 0,
+      "class": "Actinic keratoses / intraepithelial carcinoma",
+      "count": 35
+    },
+    {
+      "split": "test",
+      "label": 1,
+      "class": "Basal cell carcinoma",
+      "count": 44
+    },
+    {
+      "split": "test",
+      "label": 2,
+      "class": "Benign keratosis-like lesions",
+      "count": 105
+    },
+    {
+      "split": "test",
+      "label": 3,
+      "class": "Dermatofibroma",
+      "count": 8
+    },
+    {
+      "split": "test",
+      "label": 4,
+      "class": "Melanoma",
+      "count": 70
+    },
+    {
+      "split": "test",
+      "label": 5,
+      "class": "Melanocytic nevi",
+      "count": 948
+    },
+    {
+      "split": "test",
+      "label": 6,
+      "class": "Vascular lesions",
+      "count": 17
+    }
+  ],
+  "selected": {
+    "learning_rate": 0.001,
+    "dropout": 0.3
+  },
+  "config": {
+    "dataset": {
+      "variant": "corrected",
+      "directory": "data",
+      "image_size": 28,
+      "sources": {
+        "corrected": {
+          "filename": "dermamnist_corrected_28.npz",
+          "url": "https://zenodo.org/records/11101338/files/dermamnist_corrected_28.npz?download=1"
+        },
+        "official": {
+          "filename": "dermamnist.npz",
+          "url": "https://zenodo.org/records/10519652/files/dermamnist.npz?download=1",
+          "md5": "0744692d530f8e62ec473284d019b0c7"
+        }
+      }
+    },
+    "training": {
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "tuning_seed": 42,
+      "learning_rates": [
+        0.0001,
+        0.001,
+        0.01
+      ],
+      "dropout_rates": [
+        0.2,
+        0.3,
+        0.5
+      ],
+      "tuning_dropout": 0.3,
+      "batch_size": 64,
+      "epochs": 20,
+      "patience": 5,
+      "weight_decay": 0.0,
+      "loss": "weighted_cross_entropy",
+      "num_workers": 0,
+      "cpu_threads": 4,
+      "device": "auto"
+    },
+    "inference": {
+      "mc_passes": 30,
+      "calibration_bins": 10,
+      "target_coverage": 0.8
+    }
+  },
+  "metrics": {
+    "Baseline CNN": {
+      "threshold_mean": 1.2033132712046306,
+      "threshold_std": 0.11835941892661528,
+      "best_epoch_mean": 6.333333333333333,
+      "best_epoch_std": 2.081665999466133,
+      "accuracy_mean": 0.8111926107036131,
+      "accuracy_std": 0.018338917502567432,
+      "macro_precision_mean": 0.5646118440817853,
+      "macro_precision_std": 0.07026866633405926,
+      "macro_recall_mean": 0.5874288380484529,
+      "macro_recall_std": 0.03601800712595416,
+      "macro_f1_mean": 0.552085160327621,
+      "macro_f1_std": 0.034590308906227496,
+      "balanced_accuracy_mean": 0.5874288380484529,
+      "balanced_accuracy_std": 0.03601800712595416,
+      "roc_auc_mean": 0.9421099398918497,
+      "roc_auc_std": 0.004978590957134925,
+      "melanoma_recall_mean": 0.4380952380952381,
+      "melanoma_recall_std": 0.1858973456756489,
+      "brier_mean": 0.2622166094194965,
+      "brier_std": 0.021179449793075376,
+      "ece_mean": 0.0383053823791422,
+      "ece_std": 0.023809559883253388,
+      "nll_mean": 0.5381100583161187,
+      "nll_std": 0.05223807357853277,
+      "mean_entropy_mean": 0.6114982962608337,
+      "mean_entropy_std": 0.10032469034194946,
+      "mean_mi_mean": 0.0,
+      "mean_mi_std": 0.0,
+      "error_detection_auc_mean": 0.874242445592897,
+      "error_detection_auc_std": 0.009827205520711623,
+      "aurc_mean": 0.04518395891839241,
+      "aurc_std": 0.007980067198497334,
+      "coverage_at_val_threshold_mean": 0.7916327085031242,
+      "coverage_at_val_threshold_std": 0.014495323631571976,
+      "risk_at_val_threshold_mean": 0.10003385642309297,
+      "risk_at_val_threshold_std": 0.01994441748485675,
+      "ms_per_image_mean": 0.03762968052159554,
+      "ms_per_image_std": 0.004241782359783918
+    },
+    "Dropout deterministic": {
+      "threshold_mean": 1.1221123536427815,
+      "threshold_std": 0.0870839287402331,
+      "best_epoch_mean": 12.0,
+      "best_epoch_std": 2.6457513110645907,
+      "accuracy_mean": 0.8236892148872589,
+      "accuracy_std": 0.008940224217280295,
+      "macro_precision_mean": 0.5413863127933854,
+      "macro_precision_std": 0.027853509660843944,
+      "macro_recall_mean": 0.5911301920077582,
+      "macro_recall_std": 0.013695944138791181,
+      "macro_f1_mean": 0.5581143506801255,
+      "macro_f1_std": 0.017681101059545054,
+      "balanced_accuracy_mean": 0.5911301920077582,
+      "balanced_accuracy_std": 0.013695944138791181,
+      "roc_auc_mean": 0.9472471924624694,
+      "roc_auc_std": 0.002302708215884098,
+      "melanoma_recall_mean": 0.43333333333333335,
+      "melanoma_recall_std": 0.043643578047198484,
+      "brier_mean": 0.24846893934354095,
+      "brier_std": 0.007462121121309423,
+      "ece_mean": 0.040195621803091205,
+      "ece_std": 0.00752681006507894,
+      "nll_mean": 0.5035625927946784,
+      "nll_std": 0.018563903374250592,
+      "mean_entropy_mean": 0.5832116007804871,
+      "mean_entropy_std": 0.05570913851261139,
+      "mean_mi_mean": 0.0,
+      "mean_mi_std": 0.0,
+      "error_detection_auc_mean": 0.8743716906315809,
+      "error_detection_auc_std": 0.004810387316935244,
+      "aurc_mean": 0.04077884081837461,
+      "aurc_std": 0.0030660554359322125,
+      "coverage_at_val_threshold_mean": 0.7886443901113828,
+      "coverage_at_val_threshold_std": 0.003085524773594307,
+      "risk_at_val_threshold_mean": 0.09232975739195859,
+      "risk_at_val_threshold_std": 0.007246104326343845,
+      "ms_per_image_mean": 0.02769079815265547,
+      "ms_per_image_std": 0.0008047279480216396
+    },
+    "MC Dropout": {
+      "threshold_mean": 1.1777100165685017,
+      "threshold_std": 0.09247807366855149,
+      "best_epoch_mean": 12.0,
+      "best_epoch_std": 2.6457513110645907,
+      "accuracy_mean": 0.8207008964955175,
+      "accuracy_std": 0.008625106148539789,
+      "macro_precision_mean": 0.5447833998898812,
+      "macro_precision_std": 0.020820752415428377,
+      "macro_recall_mean": 0.5881592529608698,
+      "macro_recall_std": 0.015339904932815363,
+      "macro_f1_mean": 0.558392941287642,
+      "macro_f1_std": 0.014237944137053277,
+      "balanced_accuracy_mean": 0.5881592529608698,
+      "balanced_accuracy_std": 0.015339904932815363,
+      "roc_auc_mean": 0.9471716615971372,
+      "roc_auc_std": 0.0019737834384389538,
+      "melanoma_recall_mean": 0.41904761904761906,
+      "melanoma_recall_std": 0.03595159254890831,
+      "brier_mean": 0.25098950738462006,
+      "brier_std": 0.008295297650417402,
+      "ece_mean": 0.052771410008417285,
+      "ece_std": 0.00815597500065083,
+      "nll_mean": 0.5121933238913294,
+      "nll_std": 0.022073699133006604,
+      "mean_entropy_mean": 0.6375231742858887,
+      "mean_entropy_std": 0.057215366512537,
+      "mean_mi_mean": 0.0350201278924942,
+      "mean_mi_std": 0.005022435449063778,
+      "error_detection_auc_mean": 0.8751010047118234,
+      "error_detection_auc_std": 0.008059469180284958,
+      "aurc_mean": 0.04159290250355044,
+      "aurc_std": 0.0033185505024859474,
+      "coverage_at_val_threshold_mean": 0.7886443901113828,
+      "coverage_at_val_threshold_std": 0.010479381430038515,
+      "risk_at_val_threshold_mean": 0.09330613046778535,
+      "risk_at_val_threshold_std": 0.009310659678349278,
+      "ms_per_image_mean": 0.23363686634064887,
+      "ms_per_image_std": 0.007531800668268226
+    }
+  },
+  "tuning": [
+    {
+      "run": "lr_0.0001",
+      "seed": 42,
+      "lr": 0.0001,
+      "dropout": 0.0,
+      "val_macro_f1": 0.4696705729520908,
+      "val_loss": 0.596423297236311,
+      "best_epoch": 20,
+      "stage": "learning_rate"
+    },
+    {
+      "run": "lr_0.001",
+      "seed": 42,
+      "lr": 0.001,
+      "dropout": 0.0,
+      "val_macro_f1": 0.5390093917744848,
+      "val_loss": 0.5329003346528058,
+      "best_epoch": 4,
+      "stage": "learning_rate"
+    },
+    {
+      "run": "lr_0.01",
+      "seed": 42,
+      "lr": 0.01,
+      "dropout": 0.0,
+      "val_macro_f1": 0.46213430041058434,
+      "val_loss": 0.7914383636095137,
+      "best_epoch": 8,
+      "stage": "learning_rate"
+    },
+    {
+      "run": "dropout_0.2",
+      "seed": 42,
+      "lr": 0.001,
+      "dropout": 0.2,
+      "val_macro_f1": 0.5582867035236164,
+      "val_loss": 0.5157080516349166,
+      "best_epoch": 12,
+      "stage": "dropout"
+    },
+    {
+      "run": "dropout_0.3",
+      "seed": 42,
+      "lr": 0.001,
+      "dropout": 0.3,
+      "val_macro_f1": 0.5841346888738442,
+      "val_loss": 0.49143268279796287,
+      "best_epoch": 11,
+      "stage": "dropout"
+    },
+    {
+      "run": "dropout_0.5",
+      "seed": 42,
+      "lr": 0.001,
+      "dropout": 0.5,
+      "val_macro_f1": 0.5828917321640666,
+      "val_loss": 0.5140705776464253,
+      "best_epoch": 9,
+      "stage": "dropout"
+    }
+  ],
+  "software": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "sklearn": "1.6.1"
+  },
+  "hardware": {
+    "device": "cuda",
+    "name": "Tesla T4",
+    "cpu_threads": 4
+  },
+  "figure_seed": 42
+}
